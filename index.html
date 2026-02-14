@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e9; /* Light soft pink */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 2rem;
+            margin: 20px 0;
+            max-width: 90vw;
+        }
+
+        /* SVG Image Container (The Drawing) */
+        .svg-container {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* GIF Image Container (The Kiss) */
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .yes-btn {
+            background-color: #2ecc71;
+            color: white;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+        }
+
+        .no-btn {
+            background-color: #ff4757;
+            color: white;
+            box-shadow: 0 4px 6px rgba(255, 71, 87, 0.3);
+        }
+
+        .success-message {
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-icon {
+            animation: heartbeat 1.5s infinite;
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-container">
+        <div class="svg-container">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="70" r="25" fill="#8d6e63"/>
+                <circle cx="150" cy="70" r="25" fill="#8d6e63"/>
+                <circle cx="50" cy="70" r="15" fill="#d7ccc8"/>
+                <circle cx="150" cy="70" r="15" fill="#d7ccc8"/>
+                <circle cx="100" cy="100" r="60" fill="#a1887f"/>
+                <circle cx="80" cy="90" r="6" fill="#3e2723"/>
+                <circle cx="120" cy="90" r="6" fill="#3e2723"/>
+                <ellipse cx="70" cy="105" rx="8" ry="5" fill="#ffcdd2" opacity="0.6"/>
+                <ellipse cx="130" cy="105" rx="8" ry="5" fill="#ffcdd2" opacity="0.6"/>
+                <ellipse cx="100" cy="110" rx="20" ry="15" fill="#d7ccc8"/>
+                <ellipse cx="100" cy="105" rx="8" ry="5" fill="#3e2723"/> 
+                <path d="M 95 115 Q 100 120 105 115" stroke="#3e2723" stroke-width="2" fill="none"/>
+                <circle cx="70" cy="140" r="15" fill="#a1887f"/>
+                <circle cx="130" cy="140" r="15" fill="#a1887f"/>
+                <path class="heart-icon" d="M100 155 L 85 140 Q 75 130 85 120 Q 95 110 100 125 Q 105 110 115 120 Q 125 130 110 140 Z" fill="#ff4757" />
+            </svg>
+        </div>
+
+        <h1>Progga, Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button class="yes-btn" onclick="handleYes()">Yes</button>
+            <button class="no-btn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <div class="container success-message" id="success-container">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Bears Kissing" referrerpolicy="no-referrer">
+        </div>
+        <h1>I knew you would! 😏❤️</h1>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const noButton = document.querySelector('.no-btn');
+        const yesButton = document.querySelector('.yes-btn');
+        const questionContainer = document.getElementById('question-container');
+        const successContainer = document.getElementById('success-container');
+
+        const phrases = [
+            "No",
+            "Are you sure?",
+            "Really sure?",
+            "Think again!",
+            "Last chance!",
+            "Surely not?",
+            "You might regret this!",
+            "Give it another thought!",
+            "Are you absolutely certain?",
+            "This could be a mistake!",
+            "Have a heart!",
+            "Don't be so cold!",
+            "Change of heart?",
+            "Wouldn't you reconsider?",
+            "Is that your final answer?",
+            "You're breaking my heart ;(",
+            "Plsss? :("
+        ];
+
+        function handleNo() {
+            noClickCount++;
+            const phraseIndex = Math.min(noClickCount, phrases.length - 1);
+            noButton.innerText = phrases[phraseIndex];
+            const currentFontSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+            const newFontSize = currentFontSize * 1.5; 
+            yesButton.style.fontSize = `${newFontSize}px`;
+            yesButton.style.padding = `${newFontSize * 0.6}px ${newFontSize * 1.2}px`;
+        }
+
+        function handleYes() {
+            questionContainer.style.display = 'none';
+            successContainer.style.display = 'flex'; 
+        }
+    </script>
+</body>
+</html>
+
